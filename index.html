@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tax/Invoice Builder</title>
+    <meta name="description" content="ตัวอย่างระบบสร้างเอกสารใบกำกับภาษี/ใบเสนอราคา พร้อมบันทึกเทมเพลตด้วย Firestore" />
+    <link rel="icon" href="/favicon.svg" />
+    <script>
+      // ---- Configure these globals to enable Firebase persistence ----
+      // You can paste your Firebase Web App config below (from Firebase Console).
+      // Example format (keep it as a JS object, not a string):
+      // window.__firebase_config = {
+      //   apiKey: "...",
+      //   authDomain: "...",
+      //   projectId: "...",
+      //   storageBucket: "...",
+      //   messagingSenderId: "...",
+      //   appId: "..."
+      // };
+      window.__firebase_config = window.__firebase_config || {};
+      window.__app_id = window.__app_id || "tax-docs-demo";
+      // Optional: if you use your own backend to mint custom tokens, set it here.
+      window.__initial_auth_token = window.__initial_auth_token || null;
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+  <script>
+  window.__firebase_config = {
+    apiKey: "…",
+    authDomain: "…",
+    projectId: "…",
+    storageBucket: "…",
+    messagingSenderId: "…",
+    appId: "…"
+  };
+  window.__app_id = "tax-docs-demo";        // จะใช้เป็น namespace บน Firestore
+  window.__initial_auth_token = null;       // ถ้าไม่มี custom token ให้คง null เพื่อ sign-in anonymous
+</script>
+
+</html>

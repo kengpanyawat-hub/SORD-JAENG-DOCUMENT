@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+textarea { line-height: 1.35; }
+
+/* พิมพ์สีพื้นหลัง */
+@media print { * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* พิมพ์ A4 */
+@page { size: A4; margin: 1cm; }
+.print-page { width: 21cm; min-height: 29.7cm; margin: 0 auto; background: white; }
+.print-slice { page-break-after: always; }
+.print-slice:last-child { page-break-after: auto; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  .print-page, .print-page * { visibility: visible !important; }
+  .print-page { position: relative; inset: 0; margin: 0 auto; box-shadow: none !important; border: none !important; }
+  input, textarea, select { border: none !important; background: transparent !important; box-shadow: none !important; }
+}
